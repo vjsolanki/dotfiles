@@ -1,0 +1,19 @@
+# Files to ignore when applying dotfiles
+
+# Repository files
+README.md
+LICENSE
+install.sh
+Brewfile
+.gitignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
