@@ -5,9 +5,10 @@ My personal dotfiles managed with [chezmoi](https://chezmoi.io/).
 ## What's Included
 
 - **Zsh** configuration with [Oh My Zsh](https://ohmyz.sh/)
+- **NVM** (Node Version Manager) for Node.js version management
 - **Neovim** configuration with [LazyVim](https://www.lazyvim.org/)
 - **Zed** editor configuration
-- **Git** configuration with useful aliases
+- **Git** configuration with useful aliases and global gitignore
 - **Homebrew** packages via Brewfile (including Chrome, NordVPN, eul, Ghostty, Zed)
 - **macOS** system settings (Dock, Menu Bar, Finder preferences)
 
@@ -33,9 +34,10 @@ curl -sfL https://raw.githubusercontent.com/YOUR_USERNAME/dotfiles/main/install.
 1. Installs Homebrew (if not present)
 2. Installs chezmoi via Homebrew
 3. Installs Oh My Zsh with plugins
-4. Initializes chezmoi with these dotfiles
-5. Installs all Homebrew packages from Brewfile
-6. Configures macOS system settings (Dock, Menu Bar, Finder)
+4. Installs NVM (Node Version Manager)
+5. Initializes chezmoi with these dotfiles
+6. Installs all Homebrew packages from Brewfile
+7. Configures macOS system settings (Dock, Menu Bar, Finder)
 
 ## Managing Dotfiles
 
@@ -82,6 +84,7 @@ dotfiles/
 ├── dot_zshrc               # Zsh configuration
 ├── dot_zshenv              # Zsh environment variables
 ├── dot_gitconfig.tmpl      # Git configuration template
+├── private_dot_gitignore_global  # Global gitignore file
 └── private_dot_config/
     ├── macos/
     │   └── com.apple.dock.plist  # Dock configuration
@@ -129,6 +132,19 @@ The Neovim configuration uses [LazyVim](https://www.lazyvim.org/), a Neovim dist
 ### Zed Configuration
 
 Edit `private_dot_config/zed/settings.json` to customize editor settings, themes, and font sizes.
+
+### NVM (Node Version Manager)
+
+NVM is automatically installed and configured. To install a Node.js version:
+```bash
+nvm install node        # Install latest
+nvm install 20          # Install specific version
+nvm use 20              # Switch to version
+```
+
+### Global Gitignore
+
+A global gitignore file is included that excludes common files (macOS, editors, logs, etc.). It's automatically configured via your gitconfig.
 
 ### macOS System Settings
 

@@ -47,6 +47,14 @@ if [ ! -d "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting" ]; then
     git clone https://github.com/zsh-users/zsh-syntax-highlighting "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 fi
 
+# Install NVM (Node Version Manager) if not present
+if [ ! -d "$HOME/.nvm" ]; then
+    echo "📦 Installing NVM..."
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+else
+    echo "✅ NVM already installed"
+fi
+
 # Initialize chezmoi with this repo
 echo "🔗 Initializing chezmoi..."
 chezmoi init --source="$DOTFILES_DIR" --apply
