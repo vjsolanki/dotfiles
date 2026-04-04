@@ -1,7 +1,5 @@
 # Dotfiles
 
-Personal dotfiles with a Rust-based setup tool.
-
 ## Setup
 
 ```bash
