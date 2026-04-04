@@ -1,10 +1,16 @@
 use std::fs;
 use std::path::Path;
 
-use crate::utils::{home, run};
+use crate::utils::{confirm, home, run};
 
 pub fn configure_macos(dotfiles_dir: &Path) {
     println!("🍎 Configuring macOS settings...");
+    println!("  This will modify Dock, Menu Bar, and Finder preferences.");
+
+    if !confirm("Proceed with macOS configuration?") {
+        println!("  Skipping macOS configuration");
+        return;
+    }
 
     configure_dock(dotfiles_dir);
     configure_menu_bar();

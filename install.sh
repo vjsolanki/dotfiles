@@ -13,4 +13,4 @@ fi
 # Build and run the setup tool
 echo "🔨 Building setup tool..."
 cargo build --release --manifest-path "$DOTFILES_DIR/setup/Cargo.toml"
-DOTFILES_DIR="$DOTFILES_DIR" "$DOTFILES_DIR/setup/target/release/dotfiles-setup"
+DOTFILES_DIR="$DOTFILES_DIR" "$DOTFILES_DIR/setup/target/release/dotfiles-setup" "$@"

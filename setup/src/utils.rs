@@ -39,12 +39,22 @@ pub fn prompt(message: &str) -> String {
     input.trim().to_string()
 }
 
-pub fn symlink(src: &Path, dest: &Path) {
-    if dest.exists() || dest.is_symlink() {
-        let backup = dest.with_extension("backup");
-        println!("  Backing up {} to {}", dest.display(), backup.display());
-        let _ = fs::rename(dest, backup);
+pub fn confirm(message: &str) -> bool {
+    let response = prompt(&format!("{} [y/N] ", message));
+    matches!(response.to_lowercase().as_str(), "y" | "yes")
+}
+
+pub fn backup(path: &Path) {
+    if path.exists() || path.is_symlink() {
+        let backup = path.with_extension("backup");
+        println!("  ⚠️  {} already exists", path.display());
+        println!("  📦 Backing up to {}", backup.display());
+        let _ = fs::rename(path, backup);
     }
+}
+
+pub fn symlink(src: &Path, dest: &Path) {
+    backup(dest);
     std::os::unix::fs::symlink(src, dest).unwrap_or_else(|e| {
         eprintln!("  Failed to symlink {} -> {}: {}", dest.display(), src.display(), e);
     });

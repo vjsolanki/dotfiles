@@ -1,10 +1,17 @@
 use std::fs;
 use std::path::Path;
 
-use crate::utils::{home, symlink};
+use crate::utils::{confirm, home, symlink};
 
 pub fn symlink_dotfiles(dotfiles_dir: &Path) {
     println!("🔗 Symlinking dotfiles...");
+    println!("  This will replace existing files with symlinks to your dotfiles repo.");
+    println!("  Existing files will be backed up with a .backup extension.");
+
+    if !confirm("Proceed with symlinking?") {
+        println!("  Skipping symlinks");
+        return;
+    }
 
     let home = home();
 

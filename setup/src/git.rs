@@ -1,13 +1,16 @@
 use std::fs;
 use std::path::Path;
 
-use crate::utils::{home, prompt};
+use crate::utils::{backup, confirm, home, prompt};
 
 pub fn setup_gitconfig(dotfiles_dir: &Path) {
     let dest = home().join(".gitconfig");
     if dest.exists() {
-        println!("✅ .gitconfig already exists");
-        return;
+        if !confirm("~/.gitconfig already exists. Overwrite?") {
+            println!("  Skipping git config setup");
+            return;
+        }
+        backup(&dest);
     }
 
     println!("🔧 Setting up git config...");

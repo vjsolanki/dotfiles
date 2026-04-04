@@ -15,3 +15,4 @@ setup/target/
 # Local overrides
 *.local
 .claude
+lazy-lock.json
