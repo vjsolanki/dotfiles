@@ -60,3 +60,32 @@ pub fn symlink(src: &Path, dest: &Path) {
     });
     println!("  {} -> {}", dest.display(), src.display());
 }
+
+pub fn copy_path(src: &Path, dest: &Path) {
+    backup(dest);
+    if src.is_dir() {
+        copy_dir_recursive(src, dest).unwrap_or_else(|e| {
+            eprintln!("  Failed to copy {} -> {}: {}", src.display(), dest.display(), e);
+        });
+    } else {
+        fs::copy(src, dest).unwrap_or_else(|e| {
+            eprintln!("  Failed to copy {} -> {}: {}", src.display(), dest.display(), e);
+            0
+        });
+    }
+    println!("  {} (copied from {})", dest.display(), src.display());
+}
+
+fn copy_dir_recursive(src: &Path, dest: &Path) -> io::Result<()> {
+    fs::create_dir_all(dest)?;
+    for entry in fs::read_dir(src)? {
+        let entry = entry?;
+        let target = dest.join(entry.file_name());
+        if entry.file_type()?.is_dir() {
+            copy_dir_recursive(&entry.path(), &target)?;
+        } else {
+            fs::copy(entry.path(), &target)?;
+        }
+    }
+    Ok(())
+}

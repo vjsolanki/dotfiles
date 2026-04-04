@@ -7,7 +7,7 @@ mod ssh;
 mod symlinks;
 mod utils;
 
-use utils::confirm;
+use utils::{confirm, prompt};
 
 use std::env;
 use std::path::PathBuf;
@@ -57,11 +57,11 @@ fn run_all(dir: &PathBuf) {
     } else {
         skipped.push("git");
     }
-    if confirm("Symlink dotfiles?") {
-        symlinks::symlink_dotfiles(dir);
-        completed.push("symlinks");
-    } else {
-        skipped.push("symlinks");
+    {
+        let mode = prompt("Link dotfiles — [S]ymlink or [c]opy? ");
+        let copy = matches!(mode.to_lowercase().as_str(), "c" | "copy");
+        symlinks::symlink_dotfiles(dir, copy);
+        completed.push(if copy { "symlinks (copy)" } else { "symlinks" });
     }
     if confirm("Setup Neovim?") {
         neovim::setup_neovim(dir);
@@ -96,7 +96,7 @@ fn print_help() {
     println!("  shell       Install Oh My Zsh, plugins, and NVM");
     println!("  ssh         Generate SSH key");
     println!("  git         Setup git config");
-    println!("  symlinks    Symlink dotfiles");
+    println!("  symlinks    Symlink dotfiles (use --copy to copy instead)");
     println!("  neovim      Install and setup Neovim");
     println!("  macos       Configure macOS settings");
     println!("  help        Show this help");
@@ -123,7 +123,10 @@ fn main() {
         }
         Some("ssh") => ssh::setup_ssh_key(),
         Some("git") => git::setup_gitconfig(&dir),
-        Some("symlinks") => symlinks::symlink_dotfiles(&dir),
+        Some("symlinks") => {
+            let copy = args.iter().any(|a| a == "--copy");
+            symlinks::symlink_dotfiles(&dir, copy);
+        }
         Some("neovim") => neovim::setup_neovim(&dir),
         Some("macos") => macos::configure_macos(&dir),
         Some("help") | Some("--help") | Some("-h") => print_help(),
