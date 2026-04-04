@@ -1,10 +1,13 @@
 mod git;
 mod homebrew;
 mod macos;
+mod neovim;
 mod shell;
 mod ssh;
 mod symlinks;
 mod utils;
+
+use utils::confirm;
 
 use std::env;
 use std::path::PathBuf;
@@ -24,15 +27,30 @@ fn dotfiles_dir() -> PathBuf {
 }
 
 fn run_all(dir: &PathBuf) {
-    homebrew::install_homebrew();
-    homebrew::install_brew_packages(dir);
-    shell::install_oh_my_zsh();
-    shell::install_zsh_plugins();
-    shell::install_nvm();
-    ssh::setup_ssh_key();
-    git::setup_gitconfig(dir);
-    symlinks::symlink_dotfiles(dir);
-    macos::configure_macos(dir);
+    if confirm("Install Homebrew and packages?") {
+        homebrew::install_homebrew();
+        homebrew::install_brew_packages(dir);
+    }
+    if confirm("Install Oh My Zsh, plugins, and NVM?") {
+        shell::install_oh_my_zsh();
+        shell::install_zsh_plugins();
+        shell::install_nvm();
+    }
+    if confirm("Generate SSH key?") {
+        ssh::setup_ssh_key();
+    }
+    if confirm("Setup git config?") {
+        git::setup_gitconfig(dir);
+    }
+    if confirm("Symlink dotfiles?") {
+        symlinks::symlink_dotfiles(dir);
+    }
+    if confirm("Setup Neovim?") {
+        neovim::setup_neovim(dir);
+    }
+    if confirm("Configure macOS settings?") {
+        macos::configure_macos(dir);
+    }
 }
 
 fn print_help() {
@@ -45,6 +63,7 @@ fn print_help() {
     println!("  ssh         Generate SSH key");
     println!("  git         Setup git config");
     println!("  symlinks    Symlink dotfiles");
+    println!("  neovim      Install and setup Neovim");
     println!("  macos       Configure macOS settings");
     println!("  help        Show this help");
 }
@@ -73,6 +92,7 @@ fn main() {
         Some("ssh") => ssh::setup_ssh_key(),
         Some("git") => git::setup_gitconfig(&dir),
         Some("symlinks") => symlinks::symlink_dotfiles(&dir),
+        Some("neovim") => neovim::setup_neovim(&dir),
         Some("macos") => macos::configure_macos(&dir),
         Some("help") | Some("--help") | Some("-h") => print_help(),
         Some(unknown) => {

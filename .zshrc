@@ -81,7 +81,7 @@ alias glog="git log --oneline --graph --decorate"
 # Misc
 alias c="clear"
 alias reload="source ~/.zshrc"
-alias dotfiles='$(dirname $(readlink ~/.zshrc))/install.sh'
+alias dotfiles="cd ~/code/dotfiles"
 
 # =============================================================================
 # Environment Variables

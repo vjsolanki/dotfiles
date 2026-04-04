@@ -10,7 +10,14 @@ if ! command -v cargo &> /dev/null; then
     source "$HOME/.cargo/env"
 fi
 
-# Build and run the setup tool
+# Build the setup tool
 echo "🔨 Building setup tool..."
 cargo build --release --manifest-path "$DOTFILES_DIR/setup/Cargo.toml"
-DOTFILES_DIR="$DOTFILES_DIR" "$DOTFILES_DIR/setup/target/release/dotfiles-setup" "$@"
+
+# Make it available system-wide
+ln -sf "$DOTFILES_DIR/setup/target/release/dotfiles-setup" /usr/local/bin/dotfiles
+echo "✅ Installed 'dotfiles' to /usr/local/bin/dotfiles"
+
+# Show available commands
+echo ""
+DOTFILES_DIR="$DOTFILES_DIR" dotfiles help
