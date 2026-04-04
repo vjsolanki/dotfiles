@@ -8,7 +8,7 @@ cd ~/code/dotfiles
 ./install.sh
 ```
 
-This installs Rust (if needed), builds the setup tool, and makes the `dotfiles` command available system-wide via `/usr/local/bin`.
+This installs Rust (if needed), builds the setup tool, and makes the `dotfiles` command available system-wide via `~/.local/bin`.
 
 Then run setup steps individually:
 

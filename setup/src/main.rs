@@ -27,34 +27,68 @@ fn dotfiles_dir() -> PathBuf {
 }
 
 fn run_all(dir: &PathBuf) {
+    let mut completed: Vec<&str> = Vec::new();
+    let mut skipped: Vec<&str> = Vec::new();
+
     if confirm("Install Homebrew and packages?") {
         homebrew::install_homebrew();
         homebrew::install_brew_packages(dir);
+        completed.push("homebrew");
+    } else {
+        skipped.push("homebrew");
     }
     if confirm("Install Oh My Zsh, plugins, and NVM?") {
         shell::install_oh_my_zsh();
         shell::install_zsh_plugins();
         shell::install_nvm();
+        completed.push("shell");
+    } else {
+        skipped.push("shell");
     }
     if confirm("Generate SSH key?") {
         ssh::setup_ssh_key();
+        completed.push("ssh");
+    } else {
+        skipped.push("ssh");
     }
     if confirm("Setup git config?") {
         git::setup_gitconfig(dir);
+        completed.push("git");
+    } else {
+        skipped.push("git");
     }
     if confirm("Symlink dotfiles?") {
         symlinks::symlink_dotfiles(dir);
+        completed.push("symlinks");
+    } else {
+        skipped.push("symlinks");
     }
     if confirm("Setup Neovim?") {
         neovim::setup_neovim(dir);
+        completed.push("neovim");
+    } else {
+        skipped.push("neovim");
     }
     if confirm("Configure macOS settings?") {
         macos::configure_macos(dir);
+        completed.push("macos");
+    } else {
+        skipped.push("macos");
+    }
+
+    println!();
+    if completed.is_empty() {
+        println!("Nothing to do.");
+    } else {
+        println!("✨ Done: {}", completed.join(", "));
+        if !skipped.is_empty() {
+            println!("⏭  Skipped: {}", skipped.join(", "));
+        }
     }
 }
 
 fn print_help() {
-    println!("Usage: dotfiles-setup [command]");
+    println!("Usage: dotfiles [command]");
     println!();
     println!("Commands:");
     println!("  (none)      Run full setup");
@@ -77,8 +111,6 @@ fn main() {
         None => {
             println!("🚀 Setting up dotfiles from {}", dir.display());
             run_all(&dir);
-            println!("\n✨ Dotfiles setup complete!");
-            println!("\nPlease restart your terminal or run: source ~/.zshrc");
         }
         Some("homebrew") => {
             homebrew::install_homebrew();
