@@ -9,5 +9,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Rust build artifacts
+setup/target/
+
 # Local overrides
 *.local
+.claude

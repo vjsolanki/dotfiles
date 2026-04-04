@@ -1,6 +1,6 @@
 [user]
-    name = {{ .name }}
-    email = {{ .email }}
+    name = {NAME}
+    email = {EMAIL}
 
 [init]
     defaultBranch = main
