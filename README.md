@@ -10,6 +10,18 @@ cd ~/code/dotfiles
 
 This installs Rust (if needed), builds the setup tool, and configures everything: Homebrew packages, Oh My Zsh, NVM, SSH key, symlinks, and macOS settings.
 
+Run individual steps:
+
+```bash
+./install.sh homebrew   # Install Homebrew and packages
+./install.sh shell      # Install Oh My Zsh, plugins, and NVM
+./install.sh ssh        # Generate SSH key
+./install.sh git        # Setup git config
+./install.sh symlinks   # Symlink dotfiles
+./install.sh macos      # Configure macOS settings
+./install.sh help       # Show available commands
+```
+
 ## Managing
 
 Dotfiles are symlinked — edit them anywhere and commit when ready.
